@@ -1,17 +1,41 @@
-# flutter_widgets_kovalev
+# Лабораторная работа №4-5: Виджеты во Flutter
 
-A new Flutter project.
+**Фамилия, Имя:** Ковалев Никита
+**Группа:** ИСП-243
 
-## Getting Started
+## Что изучили
+1. Как создавать пользовательский интерфейс с помощью виджетов `Container`, `Scaffold`, `Center`.
+2. Как применять визуальные стили — градиенты (`LinearGradient`), `BoxDecoration` и стили текста.
+3. Как выносить части интерфейса в отдельные классы-виджеты (`StatelessWidget`).
+4. Как передавать данные в виджеты через параметры конструктора.
+5. Как работать с состоянием (`StatefulWidget`, `setState`), ассетами (`Image.asset`) и генерацией случайных чисел.
 
-This project is a starting point for a Flutter application.
+## Скриншот финального приложения
+![Финальное приложение](img/step6_Kovalev.png)
 
-A few resources to get you started if this is your first Flutter project:
+## Ссылка на репозиторий
+[GitHub: Flutter_Widgets](https://github.com/dodep12/Flutter_Widgets.git)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Инструкция по запуску
+1. Установите Flutter SDK (версия 3.x или выше).
+2. Клонируйте репозиторий: `git clone <URL_репозитория>`.
+3. Перейдите в папку: `cd flutter_widgets`.
+4. Установите зависимости: `flutter pub get`.
+5. Запустите приложение: `flutter run` (выберите устройство: Windows, Chrome или эмулятор).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Ответы на вопросы
+
+**1. Зачем выносить виджеты в отдельные файлы? Что изменится если держать всё в main.dart?**
+Вынос виджетов в отдельные файлы улучшает читаемость и структуру проекта. Если держать всё в `main.dart`, файл быстро разрастается, становится сложно искать нужный код и переиспользовать компоненты. Разделение на файлы позволяет использовать один и тот же виджет в разных частях приложения (например, `StyledText`), а также упрощает командную работу.
+
+**2. Что такое BuildContext? Почему метод build() принимает его как параметр?**
+`BuildContext` — это объект, который содержит информацию о расположении виджета в дереве виджетов. Он нужен для доступа к родительским виджетам, темам, медиа-запросам и методам навигации. Метод `build()` принимает его как параметр, потому что Flutter автоматически передает контекст при каждой перестройке дерева, чтобы виджет мог корректно отрисоваться с учетом своего окружения.
+
+**3. Чем StatelessWidget отличается от StatefulWidget? Приведите пример когда нужен каждый из них.**
+`StatelessWidget` — это виджет без внутреннего состояния. Он создается один раз и не меняется. Пример: `StyledText` или `GradientContainer` (фон). 
+`StatefulWidget` — это виджет, который может изменять свое состояние во время работы. Пример: `DiceRoller` (кубик), потому что при нажатии на кнопку картинка должна меняться (состояние `diceNumber` обновляется через `setState`).
+
+**4. Почему Random() создаётся на уровне файла, а не внутри rollDice()?**
+`Random` — это генератор случайных чисел. Если создавать новый экземпляр `Random()` при каждом нажатии кнопки (внутри `rollDice`), он может инициализироваться с одинаковым зерном (seed) и выдавать предсказуемые значения, если вызовы происходят слишком быстро. Вынос на уровень файла (или класса) позволяет создать один экземпляр генератора и использовать его на протяжении всего жизненного цикла виджета, что более эффективно и надежно.

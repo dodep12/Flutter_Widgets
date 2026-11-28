@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_widgets_kovalev/styled_text.dart';
+import 'package:flutter_widgets_kovalev/dice_roller.dart';
 
 const startAlignment = Alignment.topCenter;
 const endAlignment = Alignment.bottomCenter;
@@ -21,13 +21,13 @@ class GradientContainer extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color1, color2, color3], // <-- используем поля
+          colors: [color1, color2, color3],
           begin: startAlignment,
           end: endAlignment,
         ),
       ),
       child: const Center(
-        child: StyledText("Hello world!"),
+        child: DiceRoller(), 
       ),
     );
   }
